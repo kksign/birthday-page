@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="theme-color" content="#f6eadc" />
+  <meta property="og:title" content="致小黄｜生日快乐" />
+  <meta property="og:description" content="一封写给最可爱小黄的生日信" />
+  <meta property="og:image" content="images/share-cover.jpg" />
+  <title>致小黄｜生日快乐</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      color: #5f4e47;
+      background:
+        radial-gradient(circle at top left, rgba(255,255,255,.95) 0, rgba(255,246,234,.72) 28%, transparent 55%),
+        radial-gradient(circle at bottom right, rgba(255,215,222,.52) 0, transparent 35%),
+        linear-gradient(180deg, #fbf5eb 0%, #f3e6d7 100%);
+      overflow-x: hidden;
+    }
+    body.viewer-open { overflow: hidden; }
+    .bg-orb { position: fixed; z-index: 0; pointer-events: none; border-radius: 999px; filter: blur(42px); opacity: .65; }
+    .orb-a { width: 210px; height: 210px; left: -120px; top: 76px; background: #f5c9d1; }
+    .orb-b { width: 240px; height: 240px; right: -130px; bottom: 80px; background: #f4d397; }
+    .hearts { position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+    .heart { position: absolute; top: -40px; color: rgba(231,132,151,.68); user-select: none; text-shadow: 0 8px 16px rgba(231,132,151,.12); animation-name: fall; animation-timing-function: linear; animation-iteration-count: infinite; }
+    @keyframes fall {
+      0% { transform: translateY(-12vh) translateX(0) rotate(0deg); opacity: 0; }
+      12% { opacity: 1; }
+      100% { transform: translateY(112vh) translateX(24px) rotate(32deg); opacity: 0; }
+    }
+    .page { position: relative; z-index: 2; width: 100%; max-width: 460px; min-height: 100vh; margin: 0 auto; padding: 18px 14px 28px; }
+    .paper, .panel {
+      position: relative;
+      overflow: hidden;
+      border-radius: 32px;
+      border: 1px solid rgba(255,255,255,.85);
+      background: #fffaf2;
+      box-shadow: 0 18px 42px rgba(120,80,60,.14);
+    }
+    .paper { padding: 28px 18px 30px; }
+    .panel { padding: 16px 14px 26px; }
+    .hidden { display: none !important; }
+
+    .tape {
+      position: absolute;
+      left: 26px;
+      top: 12px;
+      width: 112px;
+      height: 26px;
+      border-radius: 6px;
+      transform: rotate(-7deg);
+      opacity: .85;
+      background: repeating-linear-gradient(-45deg, #dfc88b 0, #dfc88b 9px, #f2e8c6 9px, #f2e8c6 18px);
+    }
+    .date-badge {
+      position: absolute;
+      right: 16px;
+      top: 22px;
+      width: 82px;
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      border: 2px solid rgba(120,100,95,.22);
+      background: rgba(255,255,255,.55);
+      box-shadow: inset 0 0 0 8px rgba(255,255,255,.35);
+      color: #77615a;
+      text-align: center;
+      font-weight: 800;
+      font-size: 18px;
+      line-height: 1.12;
+    }
+    .meta { margin-top: 12px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; color: #a4948b; font-size: 11px; letter-spacing: .16em; }
+    .mini-note { margin-top: 24px; text-align: center; color: #a38d82; font-size: 12px; letter-spacing: .22em; }
+    .seal {
+      margin-top: 20px;
+      width: 52px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #efa68d, #c66b58);
+      box-shadow: 0 10px 20px rgba(198,107,88,.25);
+      color: white;
+      font-size: 20px;
+      font-weight: 900;
+    }
+    h1.title { margin-top: 24px; color: #594a43; font-size: 42px; line-height: 1.2; font-weight: 900; letter-spacing: .18em; }
+    .salute { margin-top: 30px; font-size: 18px; font-weight: 800; }
+    .letter { margin-top: 18px; }
+    .letter p { margin-bottom: 18px; color: #5f4e47; font-size: 17px; line-height: 2.05; text-align: justify; word-break: break-word; }
+
+    .photo-row { margin: 24px 0 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .photo-card { border: 1px solid rgba(234,205,190,.78); border-radius: 24px; background: rgba(255,255,255,.72); padding: 9px; box-shadow: 0 12px 24px rgba(130,100,90,.08); }
+    .photo-card img { width: 100%; aspect-ratio: 1 / 1.14; display: block; object-fit: cover; border-radius: 18px; background: #f1e3d8; }
+    .photo-card h3 { margin: 11px 3px 3px; font-size: 14px; color: #6d584f; }
+    .photo-card p { margin: 0 3px 5px; font-size: 12px; line-height: 1.65; color: #9f877d; text-align: left; }
+    .quote-box { margin-top: 22px; padding: 15px 16px; border-radius: 22px; border: 1px solid rgba(232,182,184,.36); background: linear-gradient(180deg, rgba(248,229,235,.75), rgba(255,255,255,.78)); color: #77625a; font-size: 15px; line-height: 1.9; }
+    .signature { margin-top: 18px; text-align: right; color: #6e584f; font-size: 18px; font-weight: 900; letter-spacing: .12em; }
+    .jump-btn, .back-btn, .close-btn {
+      appearance: none;
+      border: 0;
+      cursor: pointer;
+      font: inherit;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .jump-btn {
+      margin: 30px auto 0;
+      min-height: 56px;
+      width: 84%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #efadb9, #dc8796);
+      color: white;
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: .08em;
+      box-shadow: 0 14px 28px rgba(220,135,150,.32);
+      transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+    }
+    .jump-btn:active { transform: translateY(2px) scale(.96); box-shadow: 0 8px 18px rgba(220,135,150,.35); filter: brightness(1.04); }
+    .footer-tip { margin-top: 12px; color: #aa948a; text-align: center; font-size: 12px; line-height: 1.8; }
+
+    .topbar { margin-bottom: 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .back-btn { border: 1px solid rgba(220,196,187,.84); border-radius: 999px; background: rgba(255,255,255,.78); color: #725f57; padding: 10px 14px; font-size: 14px; font-weight: 800; transition: transform .16s ease; }
+    .back-btn:active { transform: scale(.96); }
+    .date-chip { white-space: nowrap; border-radius: 999px; background: rgba(248,231,235,.82); padding: 9px 12px; color: #d58a99; font-size: 12px; font-weight: 800; }
+    .gallery-hero { border-radius: 26px; background: linear-gradient(135deg, rgba(255,236,240,.92), rgba(255,255,255,.86), rgba(255,239,206,.7)); padding: 24px 16px; text-align: center; }
+    .kicker { color: #e4a2ad; font-size: 12px; font-weight: 900; letter-spacing: .28em; }
+    .gallery-hero h2 { margin-top: 7px; color: #584942; font-size: 30px; font-weight: 900; letter-spacing: .12em; }
+    .gallery-hero p { margin-top: 14px; color: #826d65; font-size: 14px; line-height: 1.85; }
+    .gallery-note { margin: 18px 0; border: 1px solid rgba(232,182,184,.26); border-radius: 22px; background: rgba(255,255,255,.7); padding: 14px 16px; color: #745f57; font-size: 14px; line-height: 1.85; }
+    .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .gallery-card { overflow: hidden; border: 1px solid rgba(230,213,201,.76); border-radius: 24px; background: rgba(255,255,255,.82); padding: 8px; box-shadow: 0 10px 22px rgba(130,100,90,.08); text-align: left; transition: transform .16s ease; }
+    .gallery-card:nth-child(5n+2), .gallery-card:nth-child(5n+5) { margin-top: 20px; }
+    .gallery-card:active { transform: scale(.97); }
+    .gallery-card img { width: 100%; aspect-ratio: 1 / 1.18; display: block; object-fit: cover; border-radius: 18px; background: #f1e3d8; }
+    .gallery-card h3 { margin: 10px 3px 4px; color: #66534c; font-size: 13px; line-height: 1.45; }
+    .gallery-card p { margin: 0 3px 4px; color: #9a8379; font-size: 12px; line-height: 1.65; }
+    .viewer { position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(39,28,24,.86); }
+    .viewer.show { display: flex; }
+    .viewer-inner { width: 100%; max-width: 430px; }
+    .viewer img { max-height: 74vh; width: 100%; object-fit: contain; display: block; border-radius: 24px; box-shadow: 0 20px 45px rgba(0,0,0,.34); background: #fff; }
+    .viewer-caption { margin-top: 12px; border-radius: 24px; background: white; padding: 15px 18px; text-align: center; }
+    .viewer-caption h3 { color: #5f4e47; font-size: 16px; }
+    .viewer-caption p { margin-top: 5px; color: #806b62; font-size: 14px; line-height: 1.7; }
+    .close-btn { margin-top: 14px; border-radius: 999px; background: #f8dfe5; color: #d37587; padding: 9px 20px; font-size: 14px; font-weight: 900; }
+
+    @media (max-width: 380px) {
+      .page { padding-left: 10px; padding-right: 10px; }
+      .paper { padding-left: 15px; padding-right: 15px; }
+      h1.title { font-size: 36px; }
+      .letter p { font-size: 16px; }
+      .date-badge { width: 74px; height: 74px; font-size: 16px; }
+      .photo-row, .gallery { grid-template-columns: 1fr; }
+      .gallery-card:nth-child(n) { margin-top: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-orb orb-a"></div>
+  <div class="bg-orb orb-b"></div>
+  <div class="hearts" id="hearts" aria-hidden="true"></div>
+
+  <main class="page" id="letterPage">
+    <section class="paper">
+      <div class="tape"></div>
+      <div class="date-badge">May<br>28</div>
+
+      <div class="meta">
+        <span>20:50</span>
+        <span>5月28日</span>
+        <span>生日快乐</span>
+        <span>小黄</span>
+      </div>
+      <p class="mini-note">一封写给最可爱小黄的生日信</p>
+      <div class="seal">黄</div>
+      <h1 class="title">致小黄</h1>
+      <div class="salute">展信佳，</div>
+
+      <article class="letter">
+        <p>给你写这封信的时候，我脑子里全是去年你过生日时的画面，真的感觉时间过得太快了。去年你过生日那会儿还在大学呢，刚搞定毕业答辩，每天开开心心地在学校里拍毕业照，还在计划着毕业旅行。一想到去年，我就想捶自己两下——去年不仅没能在你身边陪你过生日，居然还没卡着点准时跟你说生日快乐，该打！</p>
+
+        <p>这一年变化真的好大，一眨眼的功夫，咱们小黄都已经是超级优秀的“一班之主”了！想象你站在讲台上的样子，从上到下散发出来的威严气质，不敢动弹。而且小黄也有了自己的小车车（小A3太好看了！）。不过，无论身份怎么变，步子迈得多快，在我眼里最迷人的地方始终如一——你还是一如既往地那么可爱、那么好看！</p>
+      </article>
+
+      <div class="photo-row">
+        <div class="photo-card">
+          <img src="images/girlfriend.jpg" alt="小黄的照片">
+          <h3>最可爱的小黄</h3>
+          <p>新的一岁也要继续漂漂亮亮、闪闪发光。</p>
+        </div>
+        <div class="photo-card">
+          <img src="images/teacher-logo.jpg" alt="老师logo形象">
+          <h3>一班之主登场</h3>
+          <p>威严满满，但在我眼里依旧超级可爱。</p>
+        </div>
+      </div>
+
+      <article class="letter">
+        <p>天府红有叶修的生日会诶，既然你没法亲自去赴这场约，那我就去当你的“专属摄影师”。悄悄跑了一趟天府红，把现场布置得好看的地方用相机记录下来。当时按下快门的时候我就在想，这就当做是我们小黄亲自去过现场了。</p>
+
+        <p>新的一岁，愿你在做“一班之主”的路上乘风破浪，也愿你每天都能像见到喜欢的事物时那样眼睛发光。</p>
+      </article>
+
+      <div class="quote-box">
+        生日快乐，最可爱的小黄！<br>
+        愿你所有喜欢的事情都能如愿，所有奔赴都值得，所有努力都闪光。
+      </div>
+      <div class="signature">你的阿蛋</div>
+
+      <button class="jump-btn" type="button" id="openGallery">✨ 前往叶修生日会</button>
+      <p class="footer-tip">点开看看，我替你拍下来的现场。</p>
+    </section>
+  </main>
+
+  <main class="page hidden" id="galleryPage">
+    <section class="panel">
+      <div class="topbar">
+        <button class="back-btn" type="button" id="backToLetter">← 返回生日信</button>
+        <span class="date-chip">May 28 · Special</span>
+      </div>
+
+      <div class="gallery-hero">
+        <p class="kicker">FOR XIAOHUANG</p>
+        <h2>叶修生日会</h2>
+        <p>你没能亲自去现场，那我就替你把这份喜欢认真拍下来。希望你翻看这些照片的时候，也会像亲自去过一样开心。</p>
+      </div>
+
+      <div class="gallery-note">
+        这一页是我给小黄准备的“云逛生日会”。每一张照片都留给你慢慢看，点开照片还能放大。
+      </div>
+
+      <div class="gallery" id="gallery"></div>
+      <p class="footer-tip">这趟天府红，就当作我们一起去过啦。</p>
+    </section>
+  </main>
+
+  <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="照片预览">
+    <div class="viewer-inner">
+      <img src="" alt="照片预览" id="viewerImg">
+      <div class="viewer-caption">
+        <h3 id="viewerTitle"></h3>
+        <p id="viewerDesc"></p>
+        <button class="close-btn" type="button" id="closeViewer">收起照片</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const eventPhotos = [
+      { src: "images/event01.jpg", title: "抵达天府红", desc: "从这里开始，就当作小黄也亲自来过。" },
+      { src: "images/event02.jpg", title: "生日主舞台", desc: "第一眼看到的时候，就想马上拍给你看。" },
+      { src: "images/event03.jpg", title: "窗边生日快乐", desc: "阳光、玻璃、花瓣，还有写给他的生日祝福。" },
+      { src: "images/event04.jpg", title: "扶梯旁的红色应援", desc: "一路往上，都是热热闹闹的喜欢。" },
+      { src: "images/event05.jpg", title: "骑士叶修", desc: "这一处布置很华丽，像是专门留给生日的仪式感。" },
+      { src: "images/event06.jpg", title: "漫画墙一角", desc: "黑白画面也很好看，忍不住多拍了几张。" },
+      { src: "images/event07.jpg", title: "另一面漫画墙", desc: "每个角落都像在说：欢迎来到他的生日现场。" },
+      { src: "images/event08.jpg", title: "火焰与荣耀", desc: "很有气势的一张，必须给小黄留着。" },
+      { src: "images/event09.jpg", title: "0529生日应援牌", desc: "看见这块牌子的时候，觉得这趟真的很值得。" },
+      { src: "images/event10.jpg", title: "限定系列海报", desc: "巴适叶修，成都限定的可爱瞬间。" },
+      { src: "images/event11.jpg", title: "活动路线图", desc: "这张像是给你准备的小小攻略。" },
+      { src: "images/event12.jpg", title: "偶遇小狐狸", desc: "路过也要拍一张，给这趟旅程加点可爱。" },
+      { src: "images/event13.jpg", title: "远远看见应援扶梯", desc: "整个商场里，都能看到生日会的痕迹。" },
+      { src: "images/event14.jpg", title: "荣耀之神神选日", desc: "这张氛围特别温柔，像专门给你收藏的明信片。" },
+      { src: "images/event15.jpg", title: "天府红现场信息", desc: "5月29日到5月30日，地点我也替你认真记下来了。" },
+      { src: "images/event16.jpg", title: "最后一张生日快乐", desc: "这一张放在结尾，刚刚好。" }
+    ];
+
+    const letterPage = document.getElementById("letterPage");
+    const galleryPage = document.getElementById("galleryPage");
+    const gallery = document.getElementById("gallery");
+    const viewer = document.getElementById("viewer");
+    const viewerImg = document.getElementById("viewerImg");
+    const viewerTitle = document.getElementById("viewerTitle");
+    const viewerDesc = document.getElementById("viewerDesc");
+
+    function showPage(page) {
+      if (page === "gallery") {
+        letterPage.classList.add("hidden");
+        galleryPage.classList.remove("hidden");
+        history.replaceState(null, "", "#gallery");
+      } else {
+        galleryPage.classList.add("hidden");
+        letterPage.classList.remove("hidden");
+        history.replaceState(null, "", location.pathname);
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openViewer(photo) {
+      viewerImg.src = photo.src;
+      viewerTitle.textContent = photo.title;
+      viewerDesc.textContent = photo.desc;
+      viewer.classList.add("show");
+      document.body.classList.add("viewer-open");
+    }
+
+    function closeViewer() {
+      viewer.classList.remove("show");
+      document.body.classList.remove("viewer-open");
+      viewerImg.src = "";
+    }
+
+    function renderGallery() {
+      gallery.innerHTML = "";
+      eventPhotos.forEach((photo, index) => {
+        const card = document.createElement("button");
+        card.className = "gallery-card";
+        card.type = "button";
+        card.innerHTML = `
+          <img src="${photo.src}" alt="${photo.title}">
+          <h3>${String(index + 1).padStart(2, "0")} · ${photo.title}</h3>
+          <p>${photo.desc}</p>
+        `;
+        card.addEventListener("click", () => openViewer(photo));
+        gallery.appendChild(card);
+      });
+    }
+
+    function renderHearts() {
+      const hearts = document.getElementById("hearts");
+      const count = 26;
+      for (let i = 0; i < count; i += 1) {
+        const heart = document.createElement("span");
+        heart.className = "heart";
+        heart.textContent = "❤";
+        heart.style.left = `${(i * 37) % 100}%`;
+        heart.style.fontSize = `${12 + (i % 5) * 3}px`;
+        heart.style.animationDuration = `${7 + (i % 6)}s`;
+        heart.style.animationDelay = `${i * 0.42}s`;
+        hearts.appendChild(heart);
+      }
+    }
+
+    document.getElementById("openGallery").addEventListener("click", () => showPage("gallery"));
+    document.getElementById("backToLetter").addEventListener("click", () => showPage("letter"));
+    document.getElementById("closeViewer").addEventListener("click", closeViewer);
+    viewer.addEventListener("click", (event) => {
+      if (event.target === viewer) closeViewer();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeViewer();
+    });
+
+    renderGallery();
+    renderHearts();
+    if (location.hash === "#gallery") showPage("gallery");
+  </script>
+</body>
+</html>
