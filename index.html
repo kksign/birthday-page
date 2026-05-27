@@ -177,7 +177,6 @@
       <div class="date-badge">May<br>28</div>
 
       <div class="meta">
-        <span>20:50</span>
         <span>5月28日</span>
         <span>生日快乐</span>
         <span>小黄</span>
@@ -188,7 +187,7 @@
       <div class="salute">展信佳，</div>
 
       <article class="letter">
-        <p>给你写这封信的时候，我脑子里全是去年你过生日时的画面，真的感觉时间过得太快了。去年你过生日那会儿还在大学呢，刚搞定毕业答辩，每天开开心心地在学校里拍毕业照，还在计划着毕业旅行。一想到去年，我就想捶自己两下——去年不仅没能在你身边陪你过生日，居然还没卡着点准时跟你说生日快乐，该打！</p>
+        <p>给你写这封信的时候，我脑子一闪而过去年你过生日时的画面，真的感觉时间过得太快了。去年你过生日那会儿还在大学呢，刚搞定毕业答辩，每天开开心心地在学校里拍毕业照，还在计划着毕业旅行。一想到去年，我就想捶自己两下——去年不仅没能在你身边陪你过生日，居然还没卡着点准时跟你说生日快乐，该打！</p>
 
         <p>这一年变化真的好大，一眨眼的功夫，咱们小黄都已经是超级优秀的“一班之主”了！想象你站在讲台上的样子，从上到下散发出来的威严气质，不敢动弹。而且小黄也有了自己的小车车（小A3太好看了！）。不过，无论身份怎么变，步子迈得多快，在我眼里最迷人的地方始终如一——你还是一如既往地那么可爱、那么好看！</p>
       </article>
@@ -214,12 +213,12 @@
 
       <div class="quote-box">
         生日快乐，最可爱的小黄！<br>
-        愿你所有喜欢的事情都能如愿，所有奔赴都值得，所有努力都闪光。
+        愿你所有喜欢的事情都能如愿，所有奔赴都值得，所有努力都闪光！
       </div>
       <div class="signature">你的阿蛋</div>
 
       <button class="jump-btn" type="button" id="openGallery">✨ 前往叶修生日会</button>
-      <p class="footer-tip">点开看看，我替你拍下来的现场。</p>
+      <p class="footer-tip">点开看看，你的特邀摄影师。</p>
     </section>
   </main>
 
@@ -233,11 +232,11 @@
       <div class="gallery-hero">
         <p class="kicker">FOR XIAOHUANG</p>
         <h2>叶修生日会</h2>
-        <p>你没能亲自去现场，那我就替你把这份喜欢认真拍下来。希望你翻看这些照片的时候，也会像亲自去过一样开心。</p>
+        <p>不能亲自去现场，那我就替你把这份喜欢拍下来。希望你翻看这些照片的时候，也会像亲自去过一样开心。</p>
       </div>
 
       <div class="gallery-note">
-        这一页是我给小黄准备的“云逛生日会”。每一张照片都留给你慢慢看，点开照片还能放大。
+        给小黄准备的“云逛生日会”。点开照片还能放大，嘿嘿。
       </div>
 
       <div class="gallery" id="gallery"></div>
@@ -259,20 +258,20 @@
   <script>
     const eventPhotos = [
       { src: "images/event01.jpg", title: "抵达天府红", desc: "从这里开始，就当作小黄也亲自来过。" },
-      { src: "images/event02.jpg", title: "生日主舞台", desc: "第一眼看到的时候，就想马上拍给你看。" },
-      { src: "images/event03.jpg", title: "窗边生日快乐", desc: "阳光、玻璃、花瓣，还有写给他的生日祝福。" },
-      { src: "images/event04.jpg", title: "扶梯旁的红色应援", desc: "一路往上，都是热热闹闹的喜欢。" },
-      { src: "images/event05.jpg", title: "骑士叶修", desc: "这一处布置很华丽，像是专门留给生日的仪式感。" },
+      { src: "images/event02.jpg", title: "生日主舞台", desc: "超大一个" },
+      { src: "images/event03.jpg", title: "窗边生日快乐", desc: "阳光、玻璃、彩带，还有写给他的生日祝福。" },
+      { src: "images/event04.jpg", title: "扶梯旁的红色应援", desc: "一路往上，红彤彤的一片。" },
+      { src: "images/event05.jpg", title: "骑士叶修", desc: "好华丽的叶神" },
       { src: "images/event06.jpg", title: "漫画墙一角", desc: "黑白画面也很好看，忍不住多拍了几张。" },
       { src: "images/event07.jpg", title: "另一面漫画墙", desc: "每个角落都像在说：欢迎来到他的生日现场。" },
-      { src: "images/event08.jpg", title: "火焰与荣耀", desc: "很有气势的一张，必须给小黄留着。" },
-      { src: "images/event09.jpg", title: "0529生日应援牌", desc: "看见这块牌子的时候，觉得这趟真的很值得。" },
-      { src: "images/event10.jpg", title: "限定系列海报", desc: "巴适叶修，成都限定的可爱瞬间。" },
-      { src: "images/event11.jpg", title: "活动路线图", desc: "这张像是给你准备的小小攻略。" },
-      { src: "images/event12.jpg", title: "偶遇小狐狸", desc: "路过也要拍一张，给这趟旅程加点可爱。" },
-      { src: "images/event13.jpg", title: "远远看见应援扶梯", desc: "整个商场里，都能看到生日会的痕迹。" },
-      { src: "images/event14.jpg", title: "荣耀之神神选日", desc: "这张氛围特别温柔，像专门给你收藏的明信片。" },
-      { src: "images/event15.jpg", title: "天府红现场信息", desc: "5月29日到5月30日，地点我也替你认真记下来了。" },
+      { src: "images/event08.jpg", title: "火焰与荣耀", desc: "千机伞帅捏" },
+      { src: "images/event09.jpg", title: "0529生日应援牌", desc: "想悄咪咪给你拐回来" },
+      { src: "images/event10.jpg", title: "漫画风1", desc: "漫画风也好看" },
+      { src: "images/event11.jpg", title: "漫画风2", desc: "两张连着一起的哈" },
+      { src: "images/event12.jpg", title: "限定系列海报", desc: "叶修加熊猫，可爱惨了" },
+      { src: "images/event13.jpg", title: "天府红现场信息", desc: "5.29才开始诶，可恶" },
+      { src: "images/event14.jpg", title: "偶遇小狐狸", desc: "跟上校没睡醒的时候一样" },
+      { src: "images/event15.jpg", title: "远远看见应援电梯", desc: "整个天府红都在进行盛大的祝福呢" },
       { src: "images/event16.jpg", title: "最后一张生日快乐", desc: "这一张放在结尾，刚刚好。" }
     ];
 
